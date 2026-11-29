@@ -41,4 +41,5 @@ COPY demo/bootstrap.mjs demo/sample-post.html demo/entrypoint.sh /opt/supertext/
 RUN chmod +x /opt/supertext/demo/entrypoint.sh
 
 EXPOSE 8080
+# nosemgrep: missing-user-entrypoint -- demo image only: the entrypoint prepares the Railway volume, which is owned by root
 ENTRYPOINT ["/opt/supertext/demo/entrypoint.sh"]

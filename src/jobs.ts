@@ -39,6 +39,7 @@ export class JobLog {
       this.jobs = (JSON.parse(readFileSync(file, 'utf8')) as Job[]).slice(0, max)
       this.next = Math.max(0, ...this.jobs.map((j) => j.id)) + 1
       for (const j of this.jobs) {
+        // nosemgrep: insecure-object-assign -- a fixed object literal written into our own job record, no input
         if (j.status === 'running') Object.assign(j, { localized: [INTERRUPTED], message: 'Interrupted by a restart. Remove the tag, save, and add it again.', status: 'failed' })
       }
     } catch {

@@ -63,6 +63,7 @@ export function adminToken(key: string, now = Date.now()): string {
   const { id, secret } = parseAdminKey(key)
   const iat = Math.floor(now / 1000)
   const unsigned = `${b64url({ alg: 'HS256', kid: id, typ: 'JWT' })}.${b64url({ aud: '/admin/', exp: iat + 300, iat })}`
+  // nosemgrep: node_secret -- signs Ghost's Admin API token with the secret it is given; no secret in the code
   const sig = createHmac('sha256', Buffer.from(secret, 'hex')).update(unsigned).digest('base64url')
   return `${unsigned}.${sig}`
 }

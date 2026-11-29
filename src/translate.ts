@@ -219,6 +219,7 @@ export class Translator {
     }
     // Ghost may normalise the Lexical JSON; record the hash of what it stored.
     const storedHash = contentHash(saved)
+    // nosemgrep: node_timing_attack -- compares two content hashes of a post, no secret involved
     if (storedHash !== hash) {
       saved = await ghost.editPost(resource, saved.id, {
         codeinjection_head: `${markerFor(source.id, language.code, storedHash)}\n${stripMarker(saved.codeinjection_head)}`.trimEnd(),

@@ -24,6 +24,7 @@ import { USER_AGENT } from '../version.js'
 /** Where administrators log in to or create a Supertext account. */
 export const SIGNUP_URL = 'https://www.supertext.com/person/en/account/signin'
 /** Where administrators generate the AI API key (supertext.com → Integrations → API, Admin role). */
+// nosemgrep: node_api_key -- a public URL (the page where the key is generated), not a key
 export const API_KEY_URL = 'https://www.supertext.com/en/integrations/api'
 const KEY_LINKS = { apiKeyUrl: API_KEY_URL, signupUrl: SIGNUP_URL }
 
