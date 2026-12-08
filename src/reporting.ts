@@ -1,6 +1,6 @@
 /**
  * Version reports to the Supertext Commando Center, the automatic API key check and the
- * callback ping (Commando-Center-Supertext-Translation → docs/DEVELOPER.md → Report protocol).
+ * callback ping (PluginHealth-Supertext-Translation → docs/DEVELOPER.md → Report protocol).
  * The protocol is Supertext Plugin Health's (`InstallationReporter`, `pingResponse`; copied
  * into src/vendor/supertext-plugin-health), the key check the Supertext SDK's (`checkApiKey()`,
  * `apiKeyFingerprint`). This file only gives them what the connector knows: the Ghost site URL, the connector and Ghost versions, the ping
