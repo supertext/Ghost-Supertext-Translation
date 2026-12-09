@@ -1,5 +1,7 @@
 # Supertext Translation for Ghost
 
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/17899/badge)](https://www.bestpractices.dev/projects/17899)
+
 Translate Ghost posts and pages with [Supertext](https://www.supertext.com) AI translation. Add a tag such as `#translate-de-ch` to a post, and a translated **draft** appears in Ghost Admin a few seconds later, with formatting, links and cards intact.
 
 Ghost has no plugin system for its admin, so this is a small **connector service** that works through Ghost's own features: internal tags to request translations, webhooks to hear about them, and the Admin API to create the translated drafts. It never writes to the post you are editing.
@@ -116,6 +118,8 @@ Supertext offers AI and professional translation plugins for these systems:
 ## Support
 
 Questions, problems or ideas? Use the [Supertext support form](https://integrations.supertext.com/en/support?platform=ghost): describe what happened and you get an answer by email, in your language. Requests are tracked as issues in this repository, without your name and email address. Developers are welcome to open issues and pull requests here directly. Security issues: see [SECURITY.md](SECURITY.md).
+
+Contributions are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
