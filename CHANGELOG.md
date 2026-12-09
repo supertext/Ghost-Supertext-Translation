@@ -4,6 +4,10 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Changed
+
+- Updated `node-html-parser` to 9.0.17 (was 9.0.7). The demo runs Ghost 6.82.0 (was 6.80.0).
+
 ### Fixed
 
 - Inline code (text formatted as code) always keeps its source text, as the user guide says; the AI sometimes changed it (a `#translate-fr-ch` became `#translate-fr-fr`).

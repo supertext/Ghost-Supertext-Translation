@@ -29,7 +29,7 @@
     "node": ">=22.0.0"
   },
   "dependencies": {
-    "node-html-parser": "^9.0.7"
+    "node-html-parser": "^9.0.17"
   },
   "devDependencies": {
     "@types/node": "^22.20.7",
