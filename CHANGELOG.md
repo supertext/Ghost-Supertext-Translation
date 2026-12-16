@@ -6,7 +6,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Changed
 
-- Updated `node-html-parser` to 9.0.17 (was 9.0.7). The demo runs Ghost 6.82.0 (was 6.80.0).
+- Updated `node-html-parser` to 9.0.22 (was 9.0.7). The demo runs Ghost 6.82.0 (was 6.80.0).
 
 ### Fixed
 
