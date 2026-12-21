@@ -264,7 +264,7 @@ describe('webhook server', () => {
     const on = await start({ versionReports: true })
     const ok = await fetch(`${on.base}/supertext/ping?challenge=abcdefghijklmnop1234`)
     expect([ok.status, ok.headers.get('content-type'), ok.headers.get('cache-control')]).toEqual([200, 'application/json', 'no-store'])
-    expect(await ok.json()).toEqual({ challenge: 'abcdefghijklmnop1234', ok: true, plugin: 'Ghost-Supertext-Translation' })
+    expect(await ok.json()).toEqual({ challenge: 'abcdefghijklmnop1234', ok: true, plugin: 'ghost-supertext-translation' })
     expect((await fetch(`${on.base}/supertext/ping?challenge=short`)).status).toBe(400)
     expect((await fetch(`${on.base}/supertext/ping`, { method: 'POST' })).status).toBe(405)
     close?.()

@@ -33,6 +33,8 @@ import { USER_AGENT, VERSION } from './version.js'
 
 /** The GitHub repository name: the center reads the latest release from it. */
 export const PLUGIN_NAME = 'Ghost-Supertext-Translation'
+/** The plugin's slug for Supertext Plugin Health: its GitHub repository name in lower case (integrations-demo-assets → DEMOS.md). */
+export const PLUGIN_SLUG = 'ghost-supertext-translation'
 /** The public ping route, on the connector itself. */
 export const PING_PATH = '/supertext/ping'
 
@@ -123,7 +125,7 @@ export class Reporting {
 
   /** The answer of `GET /supertext/ping?challenge=…` (404 while reports are off). */
   ping(challenge: string | null): PingResponse {
-    return pingResponse(challenge, { enabled: this.enabled, plugin: PLUGIN_NAME })
+    return pingResponse(challenge, { enabled: this.enabled, plugin: PLUGIN_SLUG })
   }
 
   reporter(ghostVersion: string | null, languages?: LanguageMapping[]): InstallationReporter {
@@ -137,7 +139,7 @@ export class Reporting {
       callbackUrl: this.callbackUrl,
       enabled: this.enabled,
       keyChecker: { check: (apiKey) => new SupertextClient(apiKey, clientOptions).checkApiKey(), fingerprint: apiKeyFingerprint },
-      plugin: { name: PLUGIN_NAME, version: VERSION },
+      plugin: { name: PLUGIN_SLUG, version: VERSION },
       siteUrl: this.config.siteUrl,
       sdkVersion: SDK_VERSION,
       system: { name: 'Ghost', version: ghostVersion },

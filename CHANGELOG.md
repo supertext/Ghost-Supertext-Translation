@@ -6,6 +6,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Changed
 
+- Version reports and the ping answer name the plugin by its slug, `ghost-supertext-translation`: the GitHub repository name in lower case, the identifier Supertext uses for it everywhere (admin plane, platform-api, Plugin Health). It sent `Ghost-Supertext-Translation` before; Plugin Health maps the old name, so the installation keeps its history. Requests to the Supertext API keep their User-Agent.
 - Updated `node-html-parser` to 9.0.22 (was 9.0.7). The demo runs Ghost 6.82.0 (was 6.80.0).
 
 ### Fixed

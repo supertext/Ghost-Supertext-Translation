@@ -6,7 +6,7 @@ import { describe, expect, it } from 'vitest'
 
 import type { Config } from '../src/config.js'
 import { parseTargetLanguages } from '../src/languages.js'
-import { callbackUrl, installedThemes, PLUGIN_NAME, Reporting, StateStore } from '../src/reporting.js'
+import { callbackUrl, installedThemes, PLUGIN_SLUG, Reporting, StateStore } from '../src/reporting.js'
 import { renderStatusPage, type StatusPageData } from '../src/status-page.js'
 import { SDK_VERSION } from '../src/vendor/supertext-sdk/index.js'
 import { apiKeyFingerprint } from '../src/vendor/supertext-sdk/v1/index.js'
@@ -71,7 +71,7 @@ describe('ping answer', () => {
   it('echoes a valid challenge only while reports are on', () => {
     const { r } = reporting()
     expect(r.ping(CHALLENGE)).toEqual({
-      body: JSON.stringify({ ok: true, plugin: PLUGIN_NAME, challenge: CHALLENGE }),
+      body: JSON.stringify({ ok: true, plugin: PLUGIN_SLUG, challenge: CHALLENGE }),
       headers: { 'Cache-Control': 'no-store', 'Content-Type': 'application/json' },
       status: 200,
     })
@@ -113,7 +113,7 @@ describe('reports', () => {
       api_key_configured: true,
       callback: { url: 'https://blog.example.com/supertext/ping' },
       event: 'installed',
-      plugin: { name: 'Ghost-Supertext-Translation', version: VERSION },
+      plugin: { name: 'ghost-supertext-translation', version: VERSION },
       schema: 1,
       sdk_version: SDK_VERSION,
       site_url: 'https://blog.example.com',
