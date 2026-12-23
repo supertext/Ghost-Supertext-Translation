@@ -1,6 +1,6 @@
 # Ghost 6 + Supertext connector demo. Build context: repository root.
 #   docker build -f demo/Dockerfile -t ghost-supertext-demo .
-FROM ghost:6@sha256:c4f0b76ce67a6c27fd603215f971cdedb4c605e5448deb1dd6337f34a3abcce1 AS build
+FROM ghost:6@sha256:dcde808eec117c9780bd6eb50152016088e78d02e113fbf5d5b75075b76e2555 AS build
 WORKDIR /app
 COPY package.json package-lock.json tsconfig.json tsconfig.build.json ./
 # The Ghost image sets NODE_ENV=production; the build needs the dev dependencies (TypeScript).
@@ -8,7 +8,7 @@ RUN npm ci --include=dev --no-audit --no-fund
 COPY src ./src
 RUN npm run build && npm prune --omit=dev
 
-FROM ghost:6@sha256:c4f0b76ce67a6c27fd603215f971cdedb4c605e5448deb1dd6337f34a3abcce1
+FROM ghost:6@sha256:dcde808eec117c9780bd6eb50152016088e78d02e113fbf5d5b75075b76e2555
 
 # Ghost listens only inside the container; the connector is the public entry point.
 # SQLite keeps the demo to one service with one volume (mount it at /var/lib/ghost/content).

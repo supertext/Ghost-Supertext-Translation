@@ -7,7 +7,9 @@ All notable changes to this project are documented here. The format follows [Kee
 ### Changed
 
 - Version reports and the ping answer name the plugin by its slug, `ghost-supertext-translation`: the GitHub repository name in lower case, the identifier Supertext uses for it everywhere (admin plane, platform-api, Plugin Health). It sent `Ghost-Supertext-Translation` before; Plugin Health maps the old name, so the installation keeps its history. Requests to the Supertext API keep their User-Agent.
-- Updated `node-html-parser` to 9.0.22 (was 9.0.7). The demo runs Ghost 6.82.0 (was 6.80.0).
+- Updated `node-html-parser` to 9.0.22 (was 9.0.7). The demo runs Ghost 6.85.0 (was 6.80.0).
+- Supertext SDK 0.8.3 (was 0.7.0). *Import translation*: a link or image address that is exactly the source's address is accepted as it is (SDK 0.8.2), so such segments no longer come back as invalid markup.
+- Development tooling: TypeScript 7.1.2, Playwright 1.66.1 for the docs and end-to-end scripts, Semgrep 1.190.0 in the security scan.
 
 ### Fixed
 

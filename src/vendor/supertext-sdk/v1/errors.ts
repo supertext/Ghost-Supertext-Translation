@@ -1,3 +1,4 @@
+import { trimAscii, withoutTags } from '../text.js'
 /**
  * Errors thrown by the SDK. Every failure is a `SupertextError` with a stable
  * `code`; integrations translate the code for their users and may append
@@ -96,7 +97,7 @@ const str = (value: unknown): string | undefined => (typeof value === 'string' &
  * HTTP 429 lands here only after the retries are used up.
  */
 export function errorForStatus(status: number, body: string): SupertextError {
-  const detail = body.replace(/<[^>]*>/g, '').replace(/^[ \t\n\r\f]+|[ \t\n\r\f]+$/g, '').slice(0, 200) || undefined
+  const detail = trimAscii(withoutTags(body)).slice(0, 200) || undefined
   let json: Record<string, unknown> | undefined
   try {
     const parsed: unknown = JSON.parse(body)

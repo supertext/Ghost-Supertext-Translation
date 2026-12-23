@@ -542,14 +542,23 @@ function safeUrl(value: string): boolean {
 function sanitizeHtml(inner: string, source: string): string | null {
   const allowed = new Map<string, Set<string>>()
   const comments = new Set<string>()
+  // URL attribute values the source has, taken as they are: the integration's own markup (CMS
+  // placeholders such as Craft's {entry:2@1:url||https://…} included) isn't checked again.
+  const sourceUrls = new Set<string>()
   for (const t of tokenize(source)) {
     if (t.kind === 'comment') comments.add(t.raw)
     else if (t.kind !== 'text') {
       const names = allowed.get(t.name) ?? new Set<string>()
-      if (t.kind === 'start') for (const [name] of t.attrs) names.add(name)
+      if (t.kind === 'start') {
+        for (const [name, value] of t.attrs) {
+          names.add(name)
+          if (value !== null && (URL_ATTRIBUTES.has(name) || name === 'srcset')) sourceUrls.add(`${name}\u0000${value}`)
+        }
+      }
       allowed.set(t.name, names)
     }
   }
+  const fromSource = (name: string, value: string): boolean => sourceUrls.has(`${name}\u0000${value}`)
   let out = ''
   for (const t of tokenize(inner)) {
     if (t.kind === 'text') out += t.text.replace(/</g, '&lt;')
@@ -562,8 +571,9 @@ function sanitizeHtml(inner: string, source: string): string | null {
       if (t.kind === 'start') {
         for (const [name, value] of t.attrs) {
           if (!names.has(name)) return null
-          if (value !== null && URL_ATTRIBUTES.has(name) && !safeUrl(value)) return null
-          if (value !== null && name === 'srcset' && !value.split(',').every((c) => safeUrl(c.trim().split(/\s+/)[0] ?? ''))) return null
+          if (value === null || fromSource(name, value)) continue
+          if (URL_ATTRIBUTES.has(name) && !safeUrl(value)) return null
+          if (name === 'srcset' && !value.split(',').every((c) => safeUrl(c.trim().split(/\s+/)[0] ?? ''))) return null
         }
       }
       out += t.raw
@@ -577,7 +587,7 @@ function sanitizeHtml(inner: string, source: string): string | null {
  * the item the file's `reference` names), one per non-blank segment in their
  * order. Markup comes from the current source only: XLIFF codes are replaced by
  * the source's tags; HTML translations may only use the source's tags,
- * attributes and comments, and safe URLs.
+ * attributes and comments, and URLs that are safe or exactly as in the source.
  */
 export function importTranslations(file: TranslationFile, current: readonly FileSegment[]): ImportedSegment[] {
   const units = internals.get(file)

@@ -1,3 +1,4 @@
+import { trimAscii } from '../text.js'
 import { SupertextError } from './errors.js'
 
 /**
@@ -18,7 +19,7 @@ export function authHeader(apiKey: string): string {
  * at most 30 s. HTTP-date Retry-After values fall back to the backoff (rare, and clocks differ).
  */
 export function retryDelayMs(attempt: number, retryAfter: string | null | undefined, random: () => number = Math.random): number {
-  const value = (retryAfter ?? '').replace(/^[ \t\n\r\f]+|[ \t\n\r\f]+$/g, '')
+  const value = trimAscii(retryAfter ?? '')
   const ms = /^[0-9]+(?:\.[0-9]+)?$/.test(value)
     ? Math.round(Number(value) * 1000)
     : 1000 * 2 ** attempt + Math.min(249, Math.floor(random() * 250))
